@@ -6,9 +6,8 @@ histogram ops (equalize/CLAHE/specification), spatial filters (LP/HP/edges),
 and frequency-domain low-pass masks. Includes a robust loader for macOS
 +iCloud and HEIC/HEIF fallback via Pillow.
 
-⸻
 
-Features
+# Features
 	•	Robust file loading: OpenCV → Pillow fallback (HEIC/HEIF supported with pillow-heif)
 	•	Basic ops: grayscale, HSV, negatives (gray & color)
 	•	Intensity transforms: log, gamma (power-law), piecewise linear
@@ -19,21 +18,21 @@ Features
 
 ⸻
 
-Requirements
+# Requirements
 
 python 3.9+
 pip install opencv-python numpy matplotlib
-# optional (recommended for HEIC/HEIF and exotic formats)
+optional (recommended for HEIC/HEIF and exotic formats)
 pip install pillow pillow-heif
 
 
-⸻
 
-Usage
+# Usage
 
 python opencv_prac.py --input /path/to/image.jpg --out out
 
-Common options
+
+# Common options
 
 --ops basic,intensity,hist,filters,freq   # choose groups (default: all)
 --gamma 0.6                               # gamma for power-law
@@ -41,25 +40,25 @@ Common options
 --ref /path/to/reference.jpg              # for histogram specification
 -v, --verbose                             # print what’s happening
 
-Examples
+# Examples
 
-# Run everything
+- Run everything
 python opencv_prac.py --input "img.png" --out out -v
 
-# Only histogram ops (plus CLAHE)
+- Only histogram ops (plus CLAHE)
 python opencv_prac.py --input "img.png" --out out --ops hist --clip 2.5 --tiles 8 8
 
-# Intensity transforms with gamma 0.5
+- Intensity transforms with gamma 0.5
 python opencv_prac.py --input "img.png" --out out --ops intensity --gamma 0.5
 
-# Histogram specification to match a reference image
+- Histogram specification to match a reference image
 python opencv_prac.py --input "source.jpg" --ref "reference.jpg" --ops hist --out out
 
 Outputs are saved as PNGs in the out/ directory with descriptive filenames, e.g.
 photo_gray.png, photo_equalized.png, photo_hp_sobel.png,
 photo_freq_lp_butterworth.png, etc., plus histogram plots *_hist.png.
 
-⸻
+
 
 Troubleshooting (macOS + iCloud)
 	•	If you see: imread(...) can't open/read file or Could not read image:
@@ -67,13 +66,13 @@ Troubleshooting (macOS + iCloud)
 	2.	If the file is in iCloud Drive, right-click → Download Now (placeholders can be 0B)
 	3.	For HEIC/HEIF, install: pip install pillow pillow-heif
 
-⸻
+
 
 Notes
 	•	Frequency domain uses cv2.idft(..., DFT_SCALE) for proper inversion.
 	•	We save PNG by default for lossless results; adjust the save() helper if you prefer JPG.
 
-⸻
+
 
 ---
 
