@@ -1,4 +1,4 @@
-Image Lab — CLI (OpenCV + robust loading)
+# # Image Lab — CLI (OpenCV + robust loading)
 
 A tiny command-line tool to run the exact image ops from your CV PDF practicals:
 read/write & color conversions, intensity transforms (log/gamma/piecewise),
